@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Trabajo pendiente
 
-- Datos estructurados (`lib/schema.ts`): añadir en el `LegalService` del despacho la propiedad `sameAs` con los enlaces al perfil de Google Business Profile y a LinkedIn cuando el despacho los facilite. El nombre, la dirección y el teléfono del schema deben coincidir exactamente con los de Google Business Profile.
+La lista de tareas pendientes está en `CLAUDE.md`.
