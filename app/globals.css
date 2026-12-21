@@ -317,8 +317,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .team-specialties { margin-top: clamp(40px, 5vw, 56px); scroll-margin-top: 15px; }
 .team-specialties .practice-content ul { margin-top: 0; }
 .team-specialties .practice-content { max-width: 65ch; margin: 0; }
-/* Contacto tras las especialidades: fondo negro y texto dorado (la sección clara redefine --surface y --gold). */
-.specialties-cta {
+/* Botón de contacto en el contenido: fondo negro y texto dorado (la sección clara redefine --surface y --gold). */
+.contact-cta {
   --cta-surface: #171817;
   --cta-gold: #e5c98a;
   display: inline-flex;
@@ -334,8 +334,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
   text-decoration: none;
   transition: background-color 180ms ease, border-color 180ms ease;
 }
-.specialties-cta:is(:hover, :focus-visible) { border-color: #41423f; background: #41423f; }
-.specialties-cta:focus-visible { outline: 2px solid var(--cta-surface); outline-offset: 4px; }
+.contact-cta:is(:hover, :focus-visible) { border-color: #41423f; background: #41423f; }
+.contact-cta:focus-visible { outline: 2px solid var(--cta-surface); outline-offset: 4px; }
+/* Sobre fondo negro, el borde dorado delimita el botón. */
+.contact-cta-on-dark, .contact-cta-on-dark:is(:hover, :focus-visible) { border-color: var(--cta-gold); }
+.contact-cta-on-dark:focus-visible { outline-color: var(--cta-gold); }
 .firm-presentation .practice-content { max-width: 65ch; margin-top: 24px; }
 .firm-presentation .practice-content p + p { margin-top: 1em; }
 .service-faq-item + .service-faq-item { margin-top: 30px; }
@@ -508,7 +511,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header[data-mode="reveal"], .site-nav-submenu, .site-nav, .site-nav-caret,
-  .site-nav-link::after, .site-nav-trigger::after, .site-nav-cta, .specialties-cta, .site-menu-toggle-icon span { transition: none; }
+  .site-nav-link::after, .site-nav-trigger::after, .site-nav-cta, .contact-cta, .site-menu-toggle-icon span { transition: none; }
 }
 
 /* Contacto */

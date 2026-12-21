@@ -60,7 +60,7 @@ export default function Home() {
               <div className="team-specialties" id="especialidades">
                 <div className="practice-content">
                   <AnimatedMatters matters={services.map(({ title, slug }) => ({ title, slug }))} label="Especialidades" />
-                  <Link className="specialties-cta" href="/contacto">Contacto</Link>
+                  <Link className="contact-cta" href="/contacto">Contacto</Link>
                 </div>
               </div>
             </div>

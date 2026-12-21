@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import SiteFooter from '@/app/components/site-footer';
 import { notFound } from 'next/navigation';
 import { services } from '@/lib/services';
@@ -32,6 +33,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="service-intro">
             <h1>{service.title}</h1>
             <p>{service.introduction}</p>
+            <Link className="contact-cta" href="/contacto">Contacto</Link>
           </div>
         </div>
         <div className="profile-body">
@@ -49,6 +51,7 @@ export default async function ServicePage({ params }: Props) {
                 <p>{answer}</p>
               </div>
             ))}
+            <Link className="contact-cta contact-cta-on-dark" href="/contacto">Contacto</Link>
           </section>
         </div>
       </main>
