@@ -7,6 +7,28 @@ export type ContactState = { status: 'idle' | 'sent' | 'error'; message: string;
 
 const limits = { name: 120, email: 200, phone: 40, message: 5000 };
 
+const confirmationSubject = `Hemos recibido su consulta | ${firm.name}`;
+
+function confirmationText() {
+  const { streetAddress, postalCode, locality, region } = firm.address;
+  return [
+    'Hola:',
+    '',
+    `Gracias por escribir a ${firm.name}. Hemos recibido su consulta a través de nuestra web y le responderemos lo antes posible.`,
+    '',
+    'Un saludo,',
+    '',
+    firm.name,
+    streetAddress,
+    `${postalCode} ${locality} (${region})`,
+    `(+34) ${firm.phone}`,
+    firm.url.replace('https://', ''),
+    '',
+    '—',
+    `Ha recibido este correo porque se ha enviado el formulario de contacto de ${firm.url.replace('https://', '')} con esta dirección. Si no ha sido usted, puede ignorarlo.`,
+  ].join('\n');
+}
+
 export async function sendContact(_: ContactState, formData: FormData): Promise<ContactState> {
   const read = (key: keyof typeof limits) => String(formData.get(key) ?? '').trim().slice(0, limits[key]);
   const fields = { name: read('name'), email: read('email'), phone: read('phone'), message: read('message') };
@@ -48,22 +70,31 @@ export async function sendContact(_: ContactState, formData: FormData): Promise<
     fields.message,
   ].join('\n');
 
-  try {
-    const response = await fetch('https://api.resend.com/emails', {
+  const send = (email: Record<string, unknown>) =>
+    fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: [process.env.CONTACT_TO_EMAIL || firm.email],
-        reply_to: fields.email,
-        subject: `Consulta web: ${fields.name}`.slice(0, 150),
-        text,
-      }),
+      body: JSON.stringify({ from, ...email }),
+    });
+
+  try {
+    const response = await send({
+      to: [process.env.CONTACT_TO_EMAIL || firm.email],
+      reply_to: fields.email,
+      subject: `Consulta web: ${fields.name}`.slice(0, 150),
+      text,
     });
     if (!response.ok) return { status: 'error', message: fallback, fields };
   } catch {
     return { status: 'error', message: fallback, fields };
   }
+
+  // Acuse de recibo a quien escribe. Solo llega aquí lo que ha pasado los filtros antispam, y no repite
+  // nada de lo que escribió el usuario, para que nadie pueda usar el formulario para mandar textos a terceros.
+  // Si falla, la consulta ya se ha recibido, así que no se muestra error.
+  try {
+    await send({ to: [fields.email], subject: confirmationSubject, text: confirmationText() });
+  } catch {}
 
   return { status: 'sent', message: 'Gracias. Hemos recibido su mensaje y le responderemos lo antes posible.' };
 }
