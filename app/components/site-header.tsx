@@ -1,11 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
-import { firm } from '@/lib/content';
 import { services } from '@/lib/services';
+import FirmLogo from './firm-logo';
 
 const pages = [
   { href: '/el-despacho', label: 'El despacho' },
@@ -92,11 +91,7 @@ export default function SiteHeader() {
       inert={hidden}
     >
       <div className="site-header-inner">
-        <Link href="/" className="site-header-logo brand-home-link" aria-label={`Inicio de ${firm.name}`}>
-          <Image className="brand-symbol" src="/images/pilares-symbol.svg" alt="" width={114} height={114} />
-          <span className="brand-name-primary" aria-hidden="true">{firm.primaryName}</span>
-          <span className="brand-name-secondary" aria-hidden="true">{firm.secondaryName}</span>
-        </Link>
+        <FirmLogo className="site-header-logo" />
         <button
           type="button"
           className="site-menu-toggle"
