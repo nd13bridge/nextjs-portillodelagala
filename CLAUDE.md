@@ -13,8 +13,8 @@ Lista definitiva a 21 de diciembre de 2026. Marca cada tarea con `[x]` al termin
 
 ## Lanzamiento
 
-- [ ] **Abrir la web a buscadores.** Es el último paso. Quitar el `Disallow: /` de `app/robots.txt` y el `robots: { index: false, follow: false }` de `app/layout.tsx`.
-- [ ] **Sitemap.** No existe todavía; crear `app/sitemap.ts` con todas las páginas.
+- [ ] **Abrir la web a buscadores.** Es el último paso. Quitar el `Disallow: /` de `app/robots.txt`, el `robots: { index: false, follow: false }` de `app/layout.tsx` y la cabecera `X-Robots-Tag: noindex, nofollow` de `next.config.ts`. Añadir a `app/robots.txt` la línea `Sitemap: https://www.portillodelagala.com/sitemap.xml`.
+- [x] **Sitemap.** Creado en `app/sitemap.ts` con todas las páginas; las de `lib/services.ts` se añaden solas, el resto hay que añadirlas a mano.
 - [ ] **Google Search Console.** La verificación anterior era del dominio antiguo. Dar de alta portillodelagala.com y enviar el sitemap.
 
 ## Después del lanzamiento
