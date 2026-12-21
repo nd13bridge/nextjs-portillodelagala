@@ -163,6 +163,16 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .footer-legal ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 24px; margin: 0; padding: 0; list-style: none; text-align: right; }
 .footer-legal li { display: inline-flex; align-items: center; min-height: 44px; }
 .footer-bottom .footer-link-animated { font-size: 14px; }
+/* Móvil: todo el pie centrado y con dos tamaños de letra (datos de contacto y fila legal). */
+@media (max-width: 767px) {
+  .footer-main { justify-items: center; text-align: center; }
+  .footer-brand.brand-lockup { justify-content: center; }
+  .footer-contact { align-items: center; }
+  .footer-main .footer-link-animated { font-size: 16px; }
+  .footer-bottom { align-items: center; text-align: center; }
+  .footer-legal { align-self: center; }
+  .footer-legal ul { justify-content: center; text-align: center; }
+}
 @media (min-width: 768px) {
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
