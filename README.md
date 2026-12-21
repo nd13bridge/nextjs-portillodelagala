@@ -1,6 +1,6 @@
-# Portillo Laguna Abogados
+# Portillo de la Gala Abogados
 
-Web del despacho Portillo Laguna Abogados (portillolaguna.com). Next.js App Router, TypeScript, CSS y fuentes locales. Una sola página, sin formularios, analítica ni animaciones.
+Web del despacho Portillo de la Gala Abogados (portillodelagala.com). Next.js App Router, TypeScript, CSS y fuentes locales. Una sola página, sin formularios, analítica ni animaciones.
 
 ## Desarrollo
 
