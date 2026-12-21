@@ -1,5 +1,6 @@
 'use server';
 
+import { checkBotId } from 'botid/server';
 import { firm } from '@/lib/content';
 
 export type ContactState = { status: 'idle' | 'sent' | 'error'; message: string; fields?: Record<string, string> };
@@ -10,8 +11,19 @@ export async function sendContact(_: ContactState, formData: FormData): Promise<
   const read = (key: keyof typeof limits) => String(formData.get(key) ?? '').trim().slice(0, limits[key]);
   const fields = { name: read('name'), email: read('email'), phone: read('phone'), message: read('message') };
 
+  // A los bots se les responde como si el envío hubiera ido bien, pero no se manda nada.
+  const ignored: ContactState = { status: 'sent', message: 'Gracias. Hemos recibido su mensaje.' };
+
   // Campo trampa: los humanos no lo ven; si viene relleno, es un bot.
-  if (String(formData.get('website') ?? '') !== '') return { status: 'sent', message: 'Gracias. Hemos recibido su mensaje.' };
+  if (String(formData.get('website') ?? '') !== '') return ignored;
+
+  // Un nombre con enlaces no lo escribe una persona.
+  if (/https?:\/\/|www\./i.test(fields.name)) return ignored;
+
+  // Vercel BotID: comprobación invisible del navegador. Si el servicio falla, seguimos con el resto de filtros.
+  try {
+    if ((await checkBotId()).isBot) return ignored;
+  } catch {}
 
   if (!fields.name || !fields.email || !fields.message) {
     return { status: 'error', message: 'Indique su nombre, su email y el mensaje.', fields };
