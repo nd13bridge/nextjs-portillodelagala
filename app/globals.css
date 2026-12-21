@@ -317,28 +317,28 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .team-specialties { margin-top: clamp(40px, 5vw, 56px); scroll-margin-top: 15px; }
 .team-specialties .practice-content ul { margin-top: 0; }
 .team-specialties .practice-content { max-width: 65ch; margin: 0; }
-/* Botón de contacto en el contenido: fondo negro y texto dorado (la sección clara redefine --surface y --gold). */
+/* Botón de contacto en el contenido: sobre fondo claro, transparente con borde y texto ocre (el del número de colegiado). */
 .contact-cta {
-  --cta-surface: #171817;
-  --cta-gold: #e5c98a;
+  --cta-surface: transparent;
+  --cta-hover: rgb(120 96 53 / 12%);
+  --cta-text: #786035;
   display: inline-flex;
   align-items: center;
   margin-top: 40px;
   padding: 14px 32px;
-  border: 1px solid var(--cta-surface);
+  border: 1px solid var(--cta-text);
   border-radius: 24px;
   background: var(--cta-surface);
-  color: var(--cta-gold);
+  color: var(--cta-text);
   font: 21px/1 var(--serif);
   letter-spacing: .005em;
   text-decoration: none;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 180ms ease;
 }
-.contact-cta:is(:hover, :focus-visible) { border-color: #41423f; background: #41423f; }
-.contact-cta:focus-visible { outline: 2px solid var(--cta-surface); outline-offset: 4px; }
-/* Sobre fondo negro, el borde dorado delimita el botón. */
-.contact-cta-on-dark, .contact-cta-on-dark:is(:hover, :focus-visible) { border-color: var(--cta-gold); }
-.contact-cta-on-dark:focus-visible { outline-color: var(--cta-gold); }
+/* Sobre fondo negro: negro con borde y texto dorados. */
+.contact-cta-on-dark { --cta-surface: #171817; --cta-hover: #41423f; --cta-text: #e5c98a; }
+.contact-cta:is(:hover, :focus-visible) { background: var(--cta-hover); }
+.contact-cta:focus-visible { outline: 2px solid var(--cta-text); outline-offset: 4px; }
 .firm-presentation .practice-content { max-width: 65ch; margin-top: 24px; }
 .firm-presentation .practice-content p + p { margin-top: 1em; }
 .service-faq-item + .service-faq-item { margin-top: 30px; }
