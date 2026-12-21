@@ -80,6 +80,8 @@ export async function sendContact(_: ContactState, formData: FormData): Promise<
   try {
     const response = await send({
       to: [process.env.CONTACT_TO_EMAIL || firm.email],
+      // Copia oculta opcional (CONTACT_BCC_EMAIL en Vercel), para no dejar direcciones personales en el código.
+      ...(process.env.CONTACT_BCC_EMAIL ? { bcc: [process.env.CONTACT_BCC_EMAIL] } : {}),
       reply_to: fields.email,
       subject: `Consulta web: ${fields.name}`.slice(0, 150),
       text,
