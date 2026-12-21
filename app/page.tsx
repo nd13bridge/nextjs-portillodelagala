@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import SiteFooter from './components/site-footer';
 import architecture from '@/public/images/columnas-travertino.webp';
 import { services } from '@/lib/services';
@@ -59,6 +60,7 @@ export default function Home() {
               <div className="team-specialties" id="especialidades">
                 <div className="practice-content">
                   <AnimatedMatters matters={services.map(({ title, slug }) => ({ title, slug }))} label="Especialidades" />
+                  <Link className="specialties-cta" href="/contacto">Contacto</Link>
                 </div>
               </div>
             </div>
