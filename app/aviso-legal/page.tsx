@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { firm } from '@/lib/content';
+import { firm, professionals } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: `Aviso Legal | ${firm.name}`,
@@ -12,18 +12,19 @@ export default function LegalNotice() {
     <main className="legal-page">
       <Link href="/">← Volver a {firm.name}</Link>
       <h1>Aviso Legal</h1>
-      <p className="legal-draft">Borrador pendiente de completar y validar por el despacho antes de su publicación. Los datos señalados como pendientes no constituyen información identificativa verificada.</p>
 
       <section aria-labelledby="titular">
         <h2 id="titular">1. Identificación del titular</h2>
-        <p>Este sitio presenta los servicios de {firm.name}. La información identificativa se completará conforme al artículo 10 de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10">Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico</a>.</p>
+        <p>Este sitio presenta los servicios de {firm.name}. A continuación figuran sus datos identificativos y de contacto.</p>
         <dl>
           <dt>Nombre comercial</dt><dd>{firm.name}</dd>
-          <dt>Titular o razón social</dt><dd>Pendiente de confirmar.</dd>
+          <dt>Titular</dt><dd>{firm.owner}</dd>
           <dt>Domicilio profesional</dt><dd>{firm.address.streetAddress}, {firm.address.postalCode} {firm.address.locality} ({firm.address.region})</dd>
           <dt>Correo de contacto</dt><dd>{firm.email}</dd>
-          <dt>Datos registrales y autorización administrativa, si procede</dt><dd>Pendientes de confirmar.</dd>
-          <dt>Información profesional</dt><dd>Pendientes de completar para cada profesional: colegio y número de colegiación, título oficial, Estado de expedición u homologación y normas profesionales aplicables con sus medios de consulta.</dd>
+          <dt>Información profesional</dt>{professionals.map(({ id, name, jobTitle, barNumber }) => (
+            <dd key={id}>{name}, {jobTitle === 'Abogada' ? 'colegiada' : 'colegiado'} n.º {barNumber} del <a href="https://www.icali.es">Ilustre Colegio de la Abogacía de Alicante (ICALI)</a></dd>
+          ))}
+          <dt>Normas profesionales</dt><dd><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-4568">Estatuto General de la Abogacía Española</a> (Real Decreto 135/2021) y <a href="https://www.abogacia.es/wp-content/uploads/2020/10/C%C3%93DIGO-DEONTOL%C3%93GICO-2019-definitivo-OK-2.pdf">Código Deontológico de la Abogacía Española</a></dd>
         </dl>
       </section>
 

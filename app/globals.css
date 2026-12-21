@@ -195,7 +195,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .legal-page p, .legal-page dl { color: var(--text); font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
 .legal-page dt { margin-top: 12px; color: var(--muted); }
 .legal-page dd { margin: 0; }
-.legal-page .legal-draft { margin-top: 24px; padding-left: 18px; border-left: 1px solid var(--gold); color: var(--muted); }
+.legal-page .legal-updated { margin-top: 24px; color: var(--muted); }
 @media (min-width: 1800px) { body { max-width: 1800px; margin-inline: auto; } }
 @media (min-width: 701px) {
   .hero-brand .brand-lockup { font-size: clamp(19.04px, 6.65cqi, 44px); }

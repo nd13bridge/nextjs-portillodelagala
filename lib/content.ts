@@ -2,6 +2,8 @@
 export const firm = {
   name: 'Portillo de la Gala Abogados',
   fullName: 'Portillo de la Gala Abogados',
+  // Titular de la web en los textos legales. Su NIF no se publica, por decisión suya.
+  owner: 'Fernando Portillo Laguna',
   primaryName: 'Portillo',
   secondaryName: 'de la Gala',
   phone: '666 271 818',

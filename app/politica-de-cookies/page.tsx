@@ -15,7 +15,7 @@ export default function CookiesPolicy() {
       <main className="legal-page">
         <Link href="/">← Volver a {firm.name}</Link>
         <h1>Política de cookies</h1>
-        <p className="legal-draft">Borrador pendiente de validar por el despacho. Última actualización: 18 de diciembre de 2026.</p>
+        <p className="legal-updated">Última actualización: 18 de diciembre de 2026.</p>
 
         <section aria-labelledby="que-son">
           <h2 id="que-son">1. Qué son las cookies</h2>
