@@ -6,7 +6,7 @@ Lista definitiva a 21 de diciembre de 2026. Marca cada tarea con `[x]` al termin
 
 ## Datos que tiene que facilitar el despacho
 
-- [ ] **Titular y NIF del despacho.** Faltan en el aviso legal (`app/aviso-legal/page.tsx`) y en la política de privacidad (`app/politica-de-privacidad/page.tsx`). Al ponerlos, quitar el aviso de "Borrador" de las páginas legales, incluida la política de cookies.
+- [ ] **Titular del despacho.** Falta en el aviso legal (`app/aviso-legal/page.tsx`) y en la política de privacidad (`app/politica-de-privacidad/page.tsx`). El NIF/DNI no se publica, por decisión de Fernando (21-dic-2026). Al poner el titular, quitar el aviso de "Borrador" de las páginas legales, incluida la política de cookies.
 - [ ] **Fotos definitivas de los dos abogados.** Fernando Portillo Laguna y Emma Tania de la Gala Gallego. Las imágenes se configuran en `lib/portraits.ts` (ahora mismo la de Tania no tiene foto propia).
 - [ ] **Horario real.** La web y el schema dicen L-V 9-14 y 16-19 (`firm.openingHours` en `lib/content.ts`); el perfil de Google Business cierra a las 20:00. Tienen que coincidir.
 - [ ] **Buzón info@portillodelagala.com.** Terminar la verificación de Google Workspace para que reciba correo (los registros DNS ya están en Vercel).

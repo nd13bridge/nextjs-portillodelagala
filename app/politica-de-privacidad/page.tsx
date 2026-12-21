@@ -14,12 +14,12 @@ export default function PrivacyPolicy() {
       <main className="legal-page">
         <Link href="/">← Volver a {firm.name}</Link>
         <h1>Política de privacidad</h1>
-        <p className="legal-draft">Borrador pendiente de validar por el despacho. Faltan el titular y el NIF. Última actualización: 18 de diciembre de 2026.</p>
+        <p className="legal-draft">Borrador pendiente de validar por el despacho. Falta el titular. Última actualización: 18 de diciembre de 2026.</p>
 
         <section aria-labelledby="responsable">
           <h2 id="responsable">1. Responsable del tratamiento</h2>
           <dl>
-            <dt>Responsable</dt><dd>{firm.name} (titular y NIF pendientes de confirmar)</dd>
+            <dt>Responsable</dt><dd>{firm.name} (titular pendiente de confirmar)</dd>
             <dt>Domicilio</dt><dd>{firm.address.streetAddress}, {firm.address.postalCode} {firm.address.locality} ({firm.address.region})</dd>
             <dt>Correo electrónico</dt><dd>{firm.email}</dd>
             <dt>Teléfono</dt><dd>(+34) {firm.phone}</dd>

@@ -19,7 +19,7 @@ export default function LegalNotice() {
         <p>Este sitio presenta los servicios de {firm.name}. La información identificativa se completará conforme al artículo 10 de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10">Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico</a>.</p>
         <dl>
           <dt>Nombre comercial</dt><dd>{firm.name}</dd>
-          <dt>Titular o razón social y NIF</dt><dd>Pendientes de confirmar.</dd>
+          <dt>Titular o razón social</dt><dd>Pendiente de confirmar.</dd>
           <dt>Domicilio profesional</dt><dd>{firm.address.streetAddress}, {firm.address.postalCode} {firm.address.locality} ({firm.address.region})</dd>
           <dt>Correo de contacto</dt><dd>{firm.email}</dd>
           <dt>Datos registrales y autorización administrativa, si procede</dt><dd>Pendientes de confirmar.</dd>
