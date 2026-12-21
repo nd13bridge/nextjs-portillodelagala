@@ -332,9 +332,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
   font: 21px/1 var(--serif);
   letter-spacing: .005em;
   text-decoration: none;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
-.specialties-cta:is(:hover, :focus-visible) { background: var(--cta-gold); color: var(--cta-surface); }
+.specialties-cta:is(:hover, :focus-visible) { border-color: #41423f; background: #41423f; }
 .specialties-cta:focus-visible { outline: 2px solid var(--cta-surface); outline-offset: 4px; }
 .firm-presentation .practice-content { max-width: 65ch; margin-top: 24px; }
 .firm-presentation .practice-content p + p { margin-top: 1em; }
