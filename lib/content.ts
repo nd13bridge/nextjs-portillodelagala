@@ -3,7 +3,7 @@ export const firm = {
   name: 'Portillo Laguna Abogados',
   fullName: 'Portillo Laguna Abogados',
   primaryName: 'Portillo',
-  secondaryName: 'Laguna',
+  secondaryName: 'de la Gala',
   phone: '666 271 818',
   email: 'info@portillolaguna.com',
   // Dirección pública de la web (dominio principal; portillolaguna.com y .es redirigen aquí).
