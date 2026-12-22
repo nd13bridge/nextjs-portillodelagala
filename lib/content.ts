@@ -36,11 +36,13 @@ export const professionals = [
     name: 'Fernando Portillo Laguna',
     jobTitle: 'Abogado',
     barNumber: '8044',
+    barTitle: 'Colegiado',
   },
   {
     id: 'emma',
     name: 'Emma Tania de la Gala Gallego',
     jobTitle: 'Abogada',
     barNumber: '8017',
+    barTitle: 'Colegiada',
   },
 ] as const;

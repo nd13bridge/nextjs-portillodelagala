@@ -52,7 +52,7 @@ export default function Home() {
                     </div>
                     <div>
                       <h3 className="team-member-name">{person.name}</h3>
-                      <p className="team-member-bar">{person.barNumber} ICALI</p>
+                      <p className="team-member-bar">{person.barTitle} {person.barNumber} ICALI</p>
                     </div>
                   </article>
                 ))}
