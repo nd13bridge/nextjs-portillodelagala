@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import LinkedText from '@/app/components/linked-text';
 import SiteFooter from '@/app/components/site-footer';
 import { notFound } from 'next/navigation';
 import { services } from '@/lib/services';
@@ -40,7 +41,7 @@ export default async function ServicePage({ params }: Props) {
           {service.sections.map(([heading, text]) => (
             <section key={heading}>
               <h2>{heading}</h2>
-              <p>{text}</p>
+              <p><LinkedText text={text} /></p>
             </section>
           ))}
           <section className="service-faq">

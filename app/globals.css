@@ -270,6 +270,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .profile-service + .profile-service { margin-top: 30px; }
 .profile-body p { font-size: 17px; line-height: 1.7; color: var(--text); }
 .profile-body p + p { margin-top: 14px; }
+.profile-body section p a { color: var(--gold); text-underline-offset: 3px; }
 @media (max-width: 700px) {
   .profile-intro { grid-template-columns: 1fr; }
   .profile-portrait { width: min(100%, 160px); }
