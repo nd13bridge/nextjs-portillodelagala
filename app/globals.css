@@ -365,13 +365,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 }
 .site-header[data-mode="reveal"][data-visible="false"] { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 .site-header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--gutter); }
-.site-header-logo {
-  font-family: var(--serif);
-  font-size: 30px;
-  line-height: 1;
-  color: var(--gold);
-  white-space: nowrap;
-}
+/* Área táctil de 44px; el margen negativo alinea el símbolo con el margen de la página. */
+.site-header-logo { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -2px; }
+.site-header-symbol { display: block; width: 40px; height: auto; }
 .site-nav-list { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); list-style: none; margin: 0; padding: 0; }
 .site-nav-link, .site-nav-trigger {
   position: relative;
@@ -450,7 +446,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 
 @media (max-width: 760px) {
   html { --header-height: 60px; }
-  .site-header-logo { font-size: 26px; }
+  .site-header-logo { margin-left: -4px; }
+  .site-header-symbol { width: 36px; }
   .site-menu-toggle {
     display: grid;
     place-items: center;
