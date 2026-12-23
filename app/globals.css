@@ -518,14 +518,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 }
 
 /* Contacto */
-.contact-layout { max-width: 1040px; margin: auto; padding: clamp(40px, 5vw, 72px) var(--gutter) 56px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-.contact-layout h2 { color: var(--heading); font-size: clamp(32px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 26px; }
-.contact-details dl { margin: 0; font-size: 17px; line-height: 1.6; }
-.contact-details dt { margin-top: 22px; color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-.contact-details dt:first-child { margin-top: 0; }
-.contact-details dd { margin: 4px 0 0; color: var(--text); }
-.contact-details a { color: var(--gold); text-decoration: none; }
-.contact-details a:hover { text-decoration: underline; }
+/* Formulario sobre la sección clara, en una columna centrada. */
+.contact-intro { --muted: #514a40; --text: #333432; --heading: #333432; max-width: calc(600px + 2 * var(--gutter)); color-scheme: light; }
+.contact-intro .contact-field :is(input, textarea) { background: rgb(255 255 255 / 55%); border-color: #8a7f6c; }
+.contact-intro .contact-field :is(input, textarea):focus { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.contact-intro .contact-form-error { color: #9b2c1a; font-size: 15px; line-height: 1.5; }
+.contact-intro .contact-submit { background: transparent; }
+.contact-intro .contact-submit:hover { background: var(--gold); color: #fff; }
 .contact-form { display: grid; gap: 20px; }
 .contact-field { display: grid; gap: 8px; }
 .contact-field label { color: var(--muted); font-size: 14px; letter-spacing: .04em; }
@@ -548,13 +547,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .contact-privacy a { color: var(--gold); }
 .contact-check { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.5; cursor: pointer; }
 .contact-check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--gold); }
-.contact-form-error { color: #f0a58f; font-size: 15px; line-height: 1.5; }
 .contact-form-status { padding: 18px 20px; border-left: 2px solid var(--gold); color: var(--text); font-size: 18px; line-height: 1.6; }
 .contact-submit { font: 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 .contact-submit:disabled { opacity: .6; cursor: progress; }
-@media (max-width: 760px) {
-  .contact-layout { grid-template-columns: 1fr; }
-}
 
 /* Aviso de cookies (misma estructura visual que LegalNest). */
 .consent-dialog {
