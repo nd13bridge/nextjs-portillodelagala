@@ -1,11 +1,12 @@
 'use server';
 
 import { checkBotId } from 'botid/server';
+import { isSupportedCountry, parsePhoneNumberFromString } from 'libphonenumber-js';
 import { firm } from '@/lib/content';
 
-export type ContactState = { status: 'idle' | 'sent' | 'error'; message: string; fields?: Record<string, string> };
+export type ContactState = { status: 'idle' | 'sent' | 'error'; message: string; attempt?: number; fields?: Record<string, string> };
 
-const limits = { name: 120, email: 200, phone: 40, message: 5000 };
+const limits = { name: 120, email: 200, phone: 40, country: 2, message: 5000 };
 
 const confirmationSubject = `Hemos recibido su consulta | ${firm.name}`;
 
@@ -29,9 +30,10 @@ function confirmationText() {
   ].join('\n');
 }
 
-export async function sendContact(_: ContactState, formData: FormData): Promise<ContactState> {
+export async function sendContact(previous: ContactState, formData: FormData): Promise<ContactState> {
   const read = (key: keyof typeof limits) => String(formData.get(key) ?? '').trim().slice(0, limits[key]);
-  const fields = { name: read('name'), email: read('email'), phone: read('phone'), message: read('message') };
+  const fields = { name: read('name'), email: read('email'), phone: read('phone'), country: read('country'), message: read('message') };
+  const fail = (message: string): ContactState => ({ status: 'error', message, attempt: (previous.attempt ?? 0) + 1, fields });
 
   // A los bots se les responde como si el envío hubiera ido bien, pero no se manda nada.
   const ignored: ContactState = { status: 'sent', message: 'Gracias. Hemos recibido su mensaje.' };
@@ -48,24 +50,29 @@ export async function sendContact(_: ContactState, formData: FormData): Promise<
   } catch {}
 
   if (!fields.name || !fields.email || !fields.message) {
-    return { status: 'error', message: 'Indique su nombre, su email y el mensaje.', fields };
+    return fail('Indique su nombre, su email y el mensaje.');
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
-    return { status: 'error', message: 'Revise el email: no parece válido.', fields };
+    return fail('Revise el email: no parece válido.');
+  }
+  // El teléfono es opcional. Si el número ya lleva su propio prefijo (+44…), manda ese y no el del desplegable.
+  const phone = parsePhoneNumberFromString(fields.phone, isSupportedCountry(fields.country) ? fields.country : 'ES');
+  if (fields.phone && !phone?.isValid()) {
+    return fail('Revise el teléfono: no parece válido para el país elegido.');
   }
   if (formData.get('privacy') !== 'on') {
-    return { status: 'error', message: 'Para enviar el mensaje debe aceptar la información sobre protección de datos.', fields };
+    return fail('Para enviar el mensaje debe aceptar la información sobre protección de datos.');
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
   const fallback = `Ahora mismo no podemos enviar el formulario. Llámenos al (+34) ${firm.phone} o escríbanos a ${firm.email}.`;
-  if (!apiKey || !from) return { status: 'error', message: fallback, fields };
+  if (!apiKey || !from) return fail(fallback);
 
   const text = [
     `Nombre: ${fields.name}`,
     `Email: ${fields.email}`,
-    `Teléfono: ${fields.phone || '—'}`,
+    `Teléfono: ${phone?.formatInternational() ?? '—'}`,
     '',
     fields.message,
   ].join('\n');
@@ -86,9 +93,9 @@ export async function sendContact(_: ContactState, formData: FormData): Promise<
       subject: `Consulta web: ${fields.name}`.slice(0, 150),
       text,
     });
-    if (!response.ok) return { status: 'error', message: fallback, fields };
+    if (!response.ok) return fail(fallback);
   } catch {
-    return { status: 'error', message: fallback, fields };
+    return fail(fallback);
   }
 
   // Acuse de recibo a quien escribe. Solo llega aquí lo que ha pasado los filtros antispam, y no repite

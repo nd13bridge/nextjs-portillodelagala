@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { useActionState } from 'react';
 import { firm } from '@/lib/content';
 import { sendContact, type ContactState } from './actions';
+import PhoneField, { type PhoneCountry } from './phone-field';
 
 const initialState: ContactState = { status: 'idle', message: '' };
 
-export default function ContactForm() {
+export default function ContactForm({ countries }: { countries: PhoneCountry[] }) {
   const [state, formAction, pending] = useActionState(sendContact, initialState);
 
   if (state.status === 'sent') {
@@ -24,10 +25,8 @@ export default function ContactForm() {
         <label htmlFor="contact-email">Email</label>
         <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={200} defaultValue={state.fields?.email} />
       </div>
-      <div className="contact-field">
-        <label htmlFor="contact-phone">Teléfono <span>(opcional)</span></label>
-        <input id="contact-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} defaultValue={state.fields?.phone} />
-      </div>
+      {/* La key vuelve a montar el campo tras cada respuesta: si no, React devuelve el <select> a su valor inicial. */}
+      <PhoneField key={state.attempt} countries={countries} country={state.fields?.country} phone={state.fields?.phone} />
       <div className="contact-field">
         <label htmlFor="contact-message">Mensaje</label>
         <textarea id="contact-message" name="message" rows={6} required maxLength={5000} defaultValue={state.fields?.message} />
