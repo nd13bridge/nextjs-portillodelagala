@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ContentBlocks from '@/app/components/content-blocks';
 import SiteFooter from '@/app/components/site-footer';
 import { firm } from '@/lib/content';
 
@@ -8,8 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function FirmPage() {
-  const [introduction, ...paragraphs] = firm.presentation;
-
   return (
     <>
       <a className="skip-link" href="#despacho">Saltar al contenido</a>
@@ -17,13 +16,13 @@ export default function FirmPage() {
         <div className="profile-hero">
           <div className="service-intro">
             <h1>El despacho</h1>
-            <p>{introduction}</p>
+            <p>{firm.introduction}</p>
           </div>
         </div>
         <div className="profile-body">
-          <section>
-            {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </section>
+          {firm.presentation.map((blocks, index) => (
+            <section key={index}><ContentBlocks blocks={blocks} /></section>
+          ))}
         </div>
       </main>
       <SiteFooter />

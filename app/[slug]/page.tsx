@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import LinkedText from '@/app/components/linked-text';
+import ContentBlocks from '@/app/components/content-blocks';
 import SiteFooter from '@/app/components/site-footer';
 import { notFound } from 'next/navigation';
 import { services } from '@/lib/services';
@@ -38,20 +38,22 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </div>
         <div className="profile-body">
-          {service.sections.map(([heading, text]) => (
+          {service.sections.map(([heading, ...blocks]) => (
             <section key={heading}>
               <h2>{heading}</h2>
-              <p><LinkedText text={text} /></p>
+              <ContentBlocks blocks={blocks} />
             </section>
           ))}
           <section className="service-faq">
             <h2>Preguntas frecuentes</h2>
-            {service.faqs.map(([question, answer]) => (
-              <div className="service-faq-item" key={question}>
-                <h3>{question}</h3>
-                <p>{answer}</p>
-              </div>
-            ))}
+            <div className="faq-list">
+              {service.faqs.map(([question, answer], index) => (
+                <details className="faq-item" key={question} open={index === 0}>
+                  <summary><h3>{question}</h3></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
             <Link className="contact-cta contact-cta-on-dark" href="/contacto">Contacto</Link>
           </section>
         </div>
