@@ -8,6 +8,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Publicación
+
+Un push a `main` se publica directamente en producción (Vercel). Antes de hacer commit o push, explica el cambio y espera la confirmación de Nacho.
+
+## Commits
+
+Autor y committer: `nd13bridge <257766473+nd13bridge@users.noreply.github.com>`, sin línea `Co-Authored-By`, porque si no Vercel no despliega. Comprueba `git config user.name` y `user.email` antes del primer commit, porque los entornos en la nube traen otra identidad.
+
+## Comprobaciones
+
+- Si no existe `node_modules`, ejecuta `npm ci`. La documentación de Next.js también está ahí.
+- Ejecuta `npm run lint`, `npm run build` y `npm run typecheck`, en ese orden. En un clon limpio, `typecheck` falla antes del `build` porque falta `next-env.d.ts`. No hay tests.
+- No subas TypeScript a la versión 7 mientras `eslint-config-next` exija una versión inferior a 6.1.
+
 ## Trabajo pendiente
 
 La lista de tareas pendientes está en `CLAUDE.md`.

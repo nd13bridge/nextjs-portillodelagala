@@ -1,0 +1,30 @@
+name: Comprobaciones
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Ningún commit firmado por Claude
+        if: github.event_name == 'push'
+        env:
+          RANGO: ${{ github.event.before }}..${{ github.sha }}
+        run: |
+          commits=$(git log --format='%h %an <%ae> | %cn <%ce> | %(trailers:key=Co-Authored-By,separator=%x2C)' "$RANGO")
+          echo "$commits"
+          ! grep -iE 'claude|anthropic' <<<"$commits"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run typecheck

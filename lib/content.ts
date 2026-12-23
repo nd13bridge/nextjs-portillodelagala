@@ -8,7 +8,7 @@ export const firm = {
   secondaryName: 'de la Gala',
   phone: '666 271 818',
   email: 'info@portillodelagala.com',
-  // Dirección pública de la web (dominio principal; portillodelagala.com, los .es y los portillolaguna.* redirigen aquí).
+  // Dirección pública de la web (dominio principal; portillodelagala.com y los .es redirigen aquí).
   url: 'https://www.portillodelagala.com',
   address: {
     streetAddress: 'C/ La Nucia, 4, entresuelo 2-2',
