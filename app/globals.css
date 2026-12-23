@@ -542,8 +542,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .contact-check { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.5; cursor: pointer; }
 .contact-check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--gold); }
 .contact-form-status { padding: 18px 20px; border-left: 2px solid var(--gold); color: var(--text); font-size: 18px; line-height: 1.6; }
-.contact-submit { width: fit-content; padding: 14px 24px; border: 1px solid #e5c98a; border-radius: 6px; background: #e5c98a; color: #171817; font: 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
-.contact-submit:hover { border-color: #d4b26a; background: #d4b26a; }
+.contact-submit { width: fit-content; padding: 14px 24px; border: 1px solid var(--surface); border-radius: 6px; background: #e5c98a; color: var(--surface); font: 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.contact-submit:hover { background: #d4b26a; }
 .contact-submit:disabled { opacity: .6; cursor: progress; }
 
 /* Aviso de cookies (misma estructura visual que LegalNest). */
