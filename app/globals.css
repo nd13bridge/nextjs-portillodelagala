@@ -241,6 +241,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
   .practice { padding-block: 54px; }
   .practice-inner { grid-template-columns: 1fr; grid-template-areas: 'title' 'person' 'content'; grid-template-rows: auto; gap: 36px; }
   .practice-title { text-align: center; font-size: clamp(43px, 11.5vw, 66px); }
+  #equipo .practice-title { font-size: 7.5vw; white-space: nowrap; }
   .practice-portrait-frame { width: min(100%, 240px); }
   .practice-content { margin-top: 8px; font-size: 16px; }
   .practice-content p { font-size: 20px; }
