@@ -9,6 +9,8 @@
   --serif: var(--font-serif), Georgia, serif;
   --sans: var(--font-sans), Arial, sans-serif;
   --gutter: clamp(24px, 5.2vw, 88px);
+  /* Fondos a todo el ancho; el contenido de cabecera y pie no pasa de 1800px. */
+  --page-gutter: calc(max(0px, (100% - 1800px) / 2) + var(--gutter));
 }
 * { box-sizing: border-box; }
 html { --header-height: 68px; background: var(--surface); color-scheme: dark; scroll-padding-top: calc(var(--header-height) + 24px); }
@@ -153,7 +155,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 }
 .practice-content li:last-child { border-bottom: 0; padding-bottom: 0; }
 /* Pie: misma disposición que LegalNest (fila principal en columnas + fila legal), con la paleta de la web. */
-.site-footer { padding: 0 var(--gutter); border-top: 1px solid var(--rule); }
+.site-footer { padding: 0 var(--page-gutter); border-top: 1px solid var(--rule); }
 .footer-main { display: grid; gap: 32px; padding-block: 40px; }
 .footer-identity { min-width: 0; }
 .footer-brand.brand-lockup { justify-content: flex-start; align-items: flex-start; font-size: 36px; }
@@ -198,7 +200,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .legal-page dt { margin-top: 12px; color: var(--muted); }
 .legal-page dd { margin: 0; }
 .legal-page .legal-updated { margin-top: 24px; color: var(--muted); }
-@media (min-width: 1800px) { body { max-width: 1800px; margin-inline: auto; } }
 @media (min-width: 701px) {
   .hero-brand .brand-lockup { font-size: clamp(19.04px, 6.65cqi, 44px); }
 }
@@ -350,12 +351,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .site-header[data-mode="reveal"] {
   position: fixed;
   inset-inline: 0;
-  max-width: inherit;
-  margin-inline: auto;
   transition: transform 420ms cubic-bezier(.2, .7, .2, 1), opacity 320ms ease;
 }
 .site-header[data-mode="reveal"][data-visible="false"] { transform: translateY(-100%); opacity: 0; pointer-events: none; }
-.site-header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--gutter); }
+.site-header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--page-gutter); }
 /* Símbolo de 40px (36px en tableta estrecha y móvil); el relleno completa el área táctil de 44px. */
 .site-header-logo { flex: none; font-size: 33.5px; }
 .site-header-logo .brand-name { padding-block: 2px; }
