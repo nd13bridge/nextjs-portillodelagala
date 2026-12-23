@@ -20,9 +20,11 @@ export default function FirmPage() {
           </div>
         </div>
         <div className="profile-body">
-          {firm.presentation.map((blocks, index) => (
-            <section key={index}><ContentBlocks blocks={blocks} /></section>
-          ))}
+          <section>
+            {firm.presentation.map((blocks, index) => (
+              <div className="block-group" key={index}><ContentBlocks blocks={blocks} /></div>
+            ))}
+          </section>
         </div>
       </main>
       <SiteFooter />

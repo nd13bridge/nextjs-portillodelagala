@@ -24,7 +24,7 @@ export const firm = {
   seoTitle: 'Abogado registral e inmobiliario | Portillo de la Gala Abogados',
   description: 'Despacho especializado en derecho registral e inmobiliario: Registro de la Propiedad, Catastro, georreferenciación, compraventas y juicios sobre fincas. Asuntos en toda España.',
   introduction: 'Portillo de la Gala Abogados es un despacho especializado en derecho registral e inmobiliario, con sede en Benidorm (Alicante).',
-  // Cada grupo es una sección de /el-despacho; los bloques, como en lib/services.ts.
+  // Cada grupo es un apartado sin título de /el-despacho; los bloques, como en lib/services.ts.
   presentation: [
     [
       'Asesoramos a particulares, promotores, constructoras, comunidades de propietarios e inversores, también extranjeros, en todo lo que afecta a una finca, esté donde esté:',

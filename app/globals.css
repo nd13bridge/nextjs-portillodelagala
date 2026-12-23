@@ -595,6 +595,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .profile-body :is(.block-list, .block-steps) { margin: 18px 0 0; padding: 0; list-style: none; color: var(--text); font-size: 17px; line-height: 1.6; }
 .profile-body :is(.block-list, .block-steps, .block-cards, .block-note) + * { margin-top: 24px; }
 .profile-body :is(.block-list, .block-steps) a { color: var(--gold); text-underline-offset: 3px; }
+/* Apartados sin título: los separa el espacio, sin línea. */
+.block-group + .block-group { margin-top: clamp(32px, 3.4vw, 44px); }
 .block-list li { position: relative; padding-left: 28px; }
 .block-list li + li { margin-top: 10px; }
 .block-list li::before { content: ''; position: absolute; left: 0; top: .8em; width: 14px; height: 1px; background: var(--gold); }
