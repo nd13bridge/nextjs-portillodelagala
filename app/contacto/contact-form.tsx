@@ -47,7 +47,7 @@ export default function ContactForm() {
         </label>
       </div>
       {state.status === 'error' && <p className="contact-form-error" role="alert">{state.message}</p>}
-      <button className="service-back contact-submit" type="submit" disabled={pending}>
+      <button className="contact-submit" type="submit" disabled={pending}>
         {pending ? 'Enviando…' : 'Enviar mensaje'}
       </button>
     </form>

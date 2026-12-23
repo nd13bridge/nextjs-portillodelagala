@@ -306,18 +306,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
   .team-member-name { text-align: center; font-size: clamp(20px, 6vw, 26px); }
 }
 
-.service-back {
-  display: block;
-  width: fit-content;
-  padding: 12px 20px;
-  border: 1px solid var(--gold);
-  border-radius: 24px;
-  background: var(--surface);
-  color: var(--gold);
-  text-decoration: none;
-}
-.service-back:hover { background: var(--gold); color: var(--surface); }
-
 .team-specialties { margin-top: clamp(40px, 5vw, 56px); scroll-margin-top: 15px; }
 .team-specialties .practice-content ul { margin-top: 0; }
 .team-specialties .practice-content { max-width: 65ch; margin: 0; }
@@ -523,8 +511,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .contact-intro .contact-field :is(input, textarea) { background: rgb(255 255 255 / 55%); border-color: #8a7f6c; }
 .contact-intro .contact-field :is(input, textarea):focus { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .contact-intro .contact-form-error { color: #9b2c1a; font-size: 15px; line-height: 1.5; }
-.contact-intro .contact-submit { background: transparent; }
-.contact-intro .contact-submit:hover { background: var(--gold); color: #fff; }
 .contact-form { display: grid; gap: 20px; }
 .contact-field { display: grid; gap: 8px; }
 .contact-field label { color: var(--muted); font-size: 14px; letter-spacing: .04em; }
@@ -548,7 +534,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .contact-check { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; color: var(--text); font-size: 15px; line-height: 1.5; cursor: pointer; }
 .contact-check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--gold); }
 .contact-form-status { padding: 18px 20px; border-left: 2px solid var(--gold); color: var(--text); font-size: 18px; line-height: 1.6; }
-.contact-submit { font: 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.contact-submit { width: fit-content; padding: 14px 24px; border: 1px solid #e5c98a; border-radius: 6px; background: #e5c98a; color: #171817; font: 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.contact-submit:hover { border-color: #d4b26a; background: #d4b26a; }
 .contact-submit:disabled { opacity: .6; cursor: progress; }
 
 /* Aviso de cookies (misma estructura visual que LegalNest). */
