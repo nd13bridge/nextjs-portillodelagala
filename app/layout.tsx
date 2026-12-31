@@ -6,6 +6,9 @@ import { jsonLd, siteSchema } from '@/lib/schema';
 import SiteHeader from './components/site-header';
 import ConsentManager from './components/consent/consent-manager';
 
+// Regenera las páginas estáticas cada día para que el año del copyright se actualice solo.
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: firm.name,
   description: firm.description,
